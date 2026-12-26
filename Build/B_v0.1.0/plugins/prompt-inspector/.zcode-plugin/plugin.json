@@ -1,0 +1,43 @@
+{
+  "name": "prompt-inspector",
+  "displayName": "Prompt Inspector",
+  "description": "A local-first ZCode side panel for inspecting captured prompts, skills, hooks, timeline, and agent activity.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Local"
+  },
+  "category": "developer-tools",
+  "keywords": [
+    "prompt",
+    "inspector",
+    "hooks",
+    "skills",
+    "timeline",
+    "debugging"
+  ],
+  "mcpServers": {
+    "app": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/server.mjs"],
+      "cwd": "${ZCODE_PROJECT_DIR}",
+      "env": {
+        "ZCODE_WORKSPACE_ROOT": "${ZCODE_PROJECT_DIR}",
+        "ZCODE_PLUGIN_DATA": "${ZCODE_PLUGIN_DATA}"
+      }
+    }
+  },
+  "ui": {
+    "surfaces": [
+      {
+        "id": "inspector",
+        "title": {
+          "en": "Prompt Inspector"
+        },
+        "server": "app",
+        "resourceUri": "ui://prompt-inspector/panel.html",
+        "availability": "session"
+      }
+    ]
+  }
+}

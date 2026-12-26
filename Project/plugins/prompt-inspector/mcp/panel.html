@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#191d25;--panel2:#202632;--line:#303846;--text:#e8edf5;--muted:#97a3b5;--accent:#8ab4ff;--green:#5bd39a;--amber:#eab96b;--red:#fa7777;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--panel2:#f0f3f7;--line:#dce2eb;--text:#1e2735;--muted:#617086;--accent:#245fba;--green:#168653;--amber:#9a640b;--red:#bf3535}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.5 Inter,Segoe UI,Arial,sans-serif}.app{padding:18px;max-width:1100px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}.brand{display:flex;align-items:center;gap:11px}.mark{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:12px;letter-spacing:-1px}.eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:var(--muted)}h1{font-size:17px;margin:1px 0 0;letter-spacing:.2px}.state{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.dot.off{background:var(--amber)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 10px;border-radius:7px;font:inherit;cursor:pointer}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#07111f;border-color:var(--accent);font-weight:700}.btn.danger{color:var(--red)}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:7px 0 16px;overflow-x:auto}.tab{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:9px 13px 10px;white-space:nowrap;cursor:pointer;font:600 12px inherit}.tab.active{color:var(--text);border-color:var(--accent)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:15px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 12px;min-width:0}.stat .value{font-size:19px;font-weight:750;margin:3px 0}.stat .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}.section{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}.section-head{padding:11px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.section-head h2{font-size:12px;margin:0;text-transform:uppercase;letter-spacing:.8px}.section-body{padding:13px}.muted{color:var(--muted)}.small{font-size:11px}.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--mono);background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:7px;max-height:360px;overflow:auto}.context-item{border-bottom:1px solid var(--line);padding:9px 0}.context-item:last-child{border:0}.context-title{display:flex;justify-content:space-between;gap:10px;font-weight:650}.path{font:10px var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:3px}.preview{white-space:pre-wrap;font:11px/1.5 var(--mono);color:var(--muted);margin:7px 0 0;max-height:120px;overflow:auto}.badge{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:var(--muted);white-space:nowrap}.badge.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 35%,var(--line))}.rows{display:flex;flex-direction:column}.rowitem{display:grid;grid-template-columns:145px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}.rowitem:last-child{border:0}.time{font:10px var(--mono);color:var(--muted)}.event{font-weight:650}.detail{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}.empty{padding:24px;text-align:center;color:var(--muted)}.warning{border:1px solid color-mix(in srgb,var(--amber) 35%,var(--line));background:color-mix(in srgb,var(--amber) 7%,var(--panel));color:var(--muted);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:11px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.refreshing{opacity:.55}.footer{color:var(--muted);font-size:10px;margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}@media(max-width:680px){.app{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.rowitem{grid-template-columns:1fr auto;gap:4px}.rowitem .time{grid-column:1/-1}.top{align-items:flex-start}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><div class="mark">PI</div><div><div class="eyebrow">ZCODE DEVELOPER TOOLS</div><h1>PROMPT INSPECTOR</h1></div></div>
+    <div class="state"><span id="statusDot" class="dot off"></span><span id="statusText">Connecting…</span></div>
+  </header>
+  <div class="actions">
+    <button class="btn primary" id="toggleCapture">Pause capture</button>
+    <button class="btn" id="refresh">Refresh</button>
+    <button class="btn danger" id="clear">Clear history</button>
+  </div>
+  <div class="cards">
+    <div class="stat"><div class="label">Captured events</div><div class="value" id="eventCount">—</div><div class="small muted">Local session history</div></div>
+    <div class="stat"><div class="label">Available skills</div><div class="value" id="skillCount">—</div><div class="small muted">Local skill files found</div></div>
+    <div class="stat"><div class="label">Hook types</div><div class="value" id="hookCount">7</div><div class="small muted">Lifecycle events monitored</div></div>
+    <div class="stat"><div class="label">Agent type</div><div class="value" id="agentType" style="font-size:14px">—</div><div class="small muted" id="modelName">Model not reported</div></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="prompt">Prompt</button>
+    <button class="tab" data-tab="skills">Skills</button>
+    <button class="tab" data-tab="hooks">Hooks</button>
+    <button class="tab" data-tab="timeline">Timeline</button>
+  </nav>
+  <main>
+    <section id="tab-prompt">
+      <div class="section"><div class="section-head"><h2>USER REQUEST</h2><span class="badge" id="promptTime">No prompt captured</span></div><div class="section-body" id="promptBody"><div class="empty">Waiting for the first UserPromptSubmit event.</div></div></div>
+      <div class="section"><div class="section-head"><h2>PROJECT CONTEXT FILES</h2><span class="badge">Discovered locally</span></div><div class="section-body" id="contextBody"><div class="empty">No project context files found.</div></div></div>
+      <div class="warning">The panel captures the submitted user prompt and hook payloads. ZCode does not expose the complete serialized system prompt or an exact token-by-token context dump to plugins. Files listed here are detected in the workspace; their presence does not prove they were injected into this request.</div>
+    </section>
+    <section id="tab-skills" class="hidden"><div class="section"><div class="section-head"><h2>SKILLS</h2><span class="badge">Local filesystem scan</span></div><div class="section-body" id="skillsBody"><div class="empty">No local skill files found yet.</div></div></div><div class="warning">“Observed” means a matching skill path or explicit skill reference appeared in captured hook data. The host does not expose a definitive active-skill list.</div></section>
+    <section id="tab-hooks" class="hidden"><div class="section"><div class="section-head"><h2>HOOK EVENT COUNTS</h2><span class="badge ok">Capture pipeline</span></div><div class="section-body" id="hooksBody"></div></div></section>
+    <section id="tab-timeline" class="hidden"><div class="section"><div class="section-head"><h2>AGENT ACTIVITY</h2><span class="badge">Observed from hook data</span></div><div class="section-body" id="agentBody"></div></div><div class="section"><div class="section-head"><h2>EVENT TIMELINE</h2><span class="badge" id="timelineCount">0 events</span></div><div class="section-body" id="timelineBody"><div class="empty">No events captured.</div></div></div></section>
+  </main>
+  <div class="footer"><span id="workspacePath">Workspace: —</span><span id="updatedAt">Not refreshed</span></div>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const bridge = window.zcode;
+  let snapshot = null;
+  let busy = false;
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtTime = (value) => { if (!value) return '—'; const date = new Date(value); return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString(); };
+  const getData = (result) => { if (result?.structuredContent) return result.structuredContent; const text = result?.content?.find((part) => part.type === 'text')?.text; if (text) { try { return JSON.parse(text); } catch {} } return result; };
+  async function callTool(name, args = {}) {
+    if (!bridge || typeof bridge.callTool !== 'function') throw new Error('ZCode page bridge is unavailable. Open this page inside the ZCode UI Plugin panel.');
+    const result = await bridge.callTool(name, args);
+    if (result?.isError) throw new Error(result.content?.map((x) => x.text || '').join('\n') || 'MCP tool call failed');
+    return getData(result);
+  }
+  function showTab(name) { document.querySelectorAll('.tab').forEach((el) => el.classList.toggle('active', el.dataset.tab === name)); ['prompt','skills','hooks','timeline'].forEach((id) => $('tab-' + id).classList.toggle('hidden', id !== name)); }
+  document.querySelectorAll('.tab').forEach((el) => el.addEventListener('click', () => showTab(el.dataset.tab)));
+  function render(data) {
+    snapshot = data;
+    const enabled = snapshot.captureEnabled !== false;
+    $('statusDot').classList.toggle('off', !enabled);
+    $('statusText').textContent = enabled ? 'Capture active' : 'Capture paused';
+    $('toggleCapture').textContent = enabled ? 'Pause capture' : 'Resume capture';
+    $('eventCount').textContent = snapshot.eventCount ?? 0;
+    $('skillCount').textContent = snapshot.skills?.length ?? 0;
+    $('agentType').textContent = snapshot.agentActivity?.agentType || 'Unknown';
+    $('modelName').textContent = snapshot.agentActivity?.model || 'Model not reported by hook';
+    $('workspacePath').textContent = 'Workspace: ' + (snapshot.workspace || '—');
+    $('updatedAt').textContent = 'Updated: ' + new Date().toLocaleTimeString();
+    const prompt = snapshot.latestPrompt;
+    $('promptTime').textContent = prompt ? fmtTime(prompt.timestamp) : 'No prompt captured';
+    $('promptBody').innerHTML = prompt ? `<div class="prompt">${esc(prompt.text || '')}</div><div class="small muted" style="margin-top:8px">Session: ${esc(prompt.sessionId || 'unknown')}</div>` : '<div class="empty">Waiting for the first UserPromptSubmit event.</div>';
+    const context = snapshot.contextFiles || [];
+    $('contextBody').innerHTML = context.length ? context.map((item) => `<div class="context-item"><div class="context-title"><span>${esc(item.name)}</span><span class="badge">${esc(item.chars)} chars</span></div><div class="path">${esc(item.path)}</div><pre class="preview">${esc(item.preview || '')}</pre></div>`).join('') : '<div class="empty">No AGENTS.md, CLAUDE.md, or local rules files found.</div>';
+    const skills = snapshot.skills || [];
+    $('skillsBody').innerHTML = skills.length ? skills.map((skill) => `<div class="context-item"><div class="context-title"><span>${esc(skill.name)}</span><span class="badge ${skill.status === 'Observed' ? 'ok' : ''}">${esc(skill.status)}</span></div><div class="detail">${esc(skill.description || '')}</div><div class="path">${esc(skill.scope)} · ${esc(skill.path)}</div></div>`).join('') : '<div class="empty">No SKILL.md files found in the workspace or user skill folders.</div>';
+    const hookEvents = snapshot.hookEvents || [];
+    const counts = snapshot.hookCounts || {};
+    $('hooksBody').innerHTML = hookEvents.map((name) => `<div class="rowitem"><div class="event">${esc(name)}</div><div class="detail">${name === 'UserPromptSubmit' ? 'User request submitted' : name === 'SessionStart' ? 'New or resumed session' : name === 'PreToolUse' ? 'Before a tool runs' : name === 'PostToolUse' ? 'After a successful tool call' : name === 'PostToolUseFailure' ? 'After a failed tool call' : name === 'PermissionRequest' ? 'Permission confirmation requested' : 'Agent stop check'}</div><span class="badge">${counts[name] || 0}</span></div>`).join('');
+    const activity = snapshot.agentActivity || {};
+    const agentCalls = activity.agentCalls || [];
+    $('agentBody').innerHTML = `<div class="grid2"><div class="stat"><div class="label">Reported model</div><div class="value" style="font-size:14px">${esc(activity.model || 'Not exposed')}</div></div><div class="stat"><div class="label">Agent type</div><div class="value" style="font-size:14px">${esc(activity.agentType || 'Not exposed')}</div></div></div><div style="margin-top:12px"><div class="small muted">Latest tool: <strong>${esc(activity.latestTool || 'None captured')}</strong></div><div class="small muted" style="margin-top:6px">Agent / Task calls observed: ${agentCalls.length}</div>${agentCalls.slice(-6).map((call) => `<div class="context-item"><div class="time">${esc(fmtTime(call.timestamp))}</div><pre class="preview">${esc(JSON.stringify(call.toolInput || {}, null, 2))}</pre></div>`).join('')}</div>`;
+    const events = snapshot.timeline || [];
+    $('timelineCount').textContent = `${events.length} events`;
+    $('timelineBody').innerHTML = events.length ? `<div class="rows">${events.map((event) => { const detail = event.toolName ? `Tool: ${event.toolName}` : event.prompt ? event.prompt.slice(0, 180) : event.source || event.agentType || event.error || ''; return `<div class="rowitem"><div class="time">${esc(fmtTime(event.timestamp))}</div><div><div class="event">${esc(event.event || 'Event')}</div><div class="detail">${esc(detail)}</div>${event.toolInput ? `<details style="margin-top:5px"><summary class="small muted">Tool input</summary><pre class="preview">${esc(JSON.stringify(event.toolInput, null, 2))}</pre></details>` : ''}${event.error ? `<div class="detail" style="color:var(--red)">${esc(typeof event.error === 'string' ? event.error : JSON.stringify(event.error))}</div>` : ''}</div><span class="badge">${esc(event.agentType || 'ZCode')}</span></div>`; }).join('')}</div>` : '<div class="empty">No events captured yet. Send a prompt in the main ZCode chat.</div>';
+  }
+  async function refresh() {
+    if (busy) return; busy = true; $('app').classList.add('refreshing');
+    try { render(await callTool('prompt_inspector_get_snapshot')); }
+    catch (error) { $('statusText').textContent = 'Connection error'; $('promptBody').innerHTML = `<div class="warning">${esc(error.message || error)}</div>`; }
+    finally { busy = false; $('app').classList.remove('refreshing'); }
+  }
+  $('refresh').addEventListener('click', refresh);
+  $('toggleCapture').addEventListener('click', async () => { try { await callTool('prompt_inspector_set_capture', { enabled: !(snapshot?.captureEnabled !== false) }); await refresh(); } catch (error) { $('statusText').textContent = error.message || 'Action failed'; } });
+  $('clear').addEventListener('click', async () => { if (!confirm('Clear all locally stored Prompt Inspector history?')) return; try { await callTool('prompt_inspector_clear_history'); await refresh(); } catch (error) { $('statusText').textContent = error.message || 'Clear failed'; } });
+  if (bridge?.hostContext?.theme) document.documentElement.dataset.theme = bridge.hostContext.theme;
+  refresh();
+  setInterval(refresh, 2500);
+})();
+</script>
+</body>
+</html>
