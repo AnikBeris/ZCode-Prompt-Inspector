@@ -218,3 +218,80 @@ ACTION: Добавлены 14 записей
 ARTIFACTS: Docs/journal.md
 RESULT: OK
 NOTES: 220 строк; записи 23:01–23:33 сверены оркестратором с отчётами агентов.
+
+[2026-12-26 23:47] general-purpose
+TASK: Сменить модель PI-git-releases на account:zai-start-plan/GLM-5.4, thoughtLevel max
+ACTION: Изменены две строки в .zcode/agents/pi-git-releases.md
+ARTIFACTS: .zcode/agents/pi-git-releases.md
+RESULT: OK
+NOTES: 54 строки; остальное содержимое не менялось.
+
+[2026-12-26 23:48] PI-docs
+TASK: Добавить в Docs/approvals.md решения пользователя: аутентификация GitHub CLI, слияние через gh pr merge, merge commit, журнал вторым коммитом, модель PI-git-releases, без релиза
+ACTION: Добавлена одна строка в таблицу подтверждений
+ARTIFACTS: Docs/approvals.md
+RESULT: OK
+NOTES: 15 строк, 9 строк данных; сверено оркестратором дословно.
+
+[2026-12-26 23:49] PI-git-publisher
+TASK: Второй коммит в dev с сообщением Update PI-git-releases model and record group 2 in docs
+ACTION: git add 3 файлов; git commit
+ARTIFACTS: коммит fbc451f
+RESULT: OK
+NOTES: 3 файла, 101 вставка, 2 удаления; признаков ключей нет.
+
+[2026-12-26 23:50] PI-git-publisher
+TASK: Отправить второй коммит в ветку dev
+ACTION: git push origin dev
+ARTIFACTS: origin/dev
+RESULT: OK
+NOTES: refs/heads/dev = fbc451f.
+
+[2026-12-26 23:51] PI-git-releases
+TASK: Создать pull request из dev в main
+ACTION: gh pr create --base main --head dev
+ARTIFACTS: pull request № 1, https://github.com/AnikBeris/ZCode-Prompt-Inspector/pull/1
+RESULT: OK
+NOTES: State OPEN, mergeable MERGEABLE; слияние не выполнялось. Первый запуск агента на модели account:zai-start-plan/GLM-5.4.
+
+[2026-12-26 23:57] PI-git-releases
+TASK: Слить pull request № 1 с созданием коммита слияния — по отдельному подтверждению пользователя
+ACTION: gh pr merge 1 --merge
+ARTIFACTS: коммит слияния ac3d743, origin/main
+RESULT: OK
+NOTES: Pull request MERGED; ветка dev не удалялась; теги не создавались.
+
+[2026-12-26 23:58] PI-git-releases
+TASK: Обновить локальную ветку main до origin/main
+ACTION: git switch main; git pull --ff-only
+ARTIFACTS: main
+RESULT: OK
+NOTES: main = ac3d743. При быстрой перемотке git переписал 42 рабочих файла в CRLF (core.autocrlf); содержимое не изменилось, в репозитории файлы остались в LF.
+
+[2026-12-27 00:00] PI-git-releases
+TASK: Создать ветку стабильной версии release/v0.1.0 от main и отправить её
+ACTION: git branch release/v0.1.0 main; git push -u origin release/v0.1.0
+ARTIFACTS: release/v0.1.0
+RESULT: OK
+NOTES: Ветка на ac3d743, upstream origin/release/v0.1.0; никуда не сливается.
+
+[2026-12-27 00:01] PI-git-releases
+TASK: Создать тег v0.1.0 на коммите слияния и отправить его
+ACTION: git tag -a v0.1.0 ac3d743 -m "Version 0.1.0"; git push origin v0.1.0
+ARTIFACTS: тег v0.1.0
+RESULT: OK
+NOTES: Аннотированный тег на ac3d743; релиз не создавался.
+
+[2026-12-27 00:03] PI-git-releases
+TASK: Переключить рабочий каталог на dev для записи журнала
+ACTION: git switch dev
+ARTIFACTS: нет
+RESULT: OK
+NOTES: dev = fbc451f; merge, pull и push не выполнялись.
+
+[2026-12-27 00:04] PI-docs
+TASK: Записать в Docs/approvals.md подтверждение слияния и в Docs/journal.md подзадачи группы 2
+ACTION: Добавлена строка в approvals.md; добавлены 11 записей в journal.md
+ARTIFACTS: Docs/approvals.md, Docs/journal.md
+RESULT: OK
+NOTES: 297 строк; записи 23:47 26.12 — 00:03 27.12 сверены оркестратором с отчётами агентов. Изменения не закоммичены.
