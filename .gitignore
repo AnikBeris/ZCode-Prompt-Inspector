@@ -1,0 +1,28 @@
+# Временные и резервные копии
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+tmp/
+temp/
+.tmp/
+
+# Файлы ОС и редакторов
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Локальное окружение и файлы с секретами
+.env
+.env.*
+!.env.example
+*.local
+.zcode/config.json
+Docs/logs/

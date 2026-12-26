@@ -1,0 +1,96 @@
+{
+  "description": "Capture ZCode lifecycle events for Prompt Inspector. This hook does not modify prompts or tool calls.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/capture.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "Prompt Inspector: recording session start"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/capture.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "Prompt Inspector: recording user prompt"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/capture.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "Prompt Inspector: recording tool call"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/capture.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "Prompt Inspector: recording permission request"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/capture.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "Prompt Inspector: recording tool result"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/capture.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "Prompt Inspector: recording tool failure"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/capture.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "Prompt Inspector: recording session stop"
+          }
+        ]
+      }
+    ]
+  }
+}
