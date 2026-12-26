@@ -120,3 +120,101 @@ ACTION: Добавлены 10 записей
 ARTIFACTS: Docs/journal.md
 RESULT: OK
 NOTES: 122 строки; записи 22:33–22:41 сверены оркестратором с отчётами агентов.
+
+[2026-12-26 23:01] PI-builder
+TASK: Переименовать Build/T_v0.0.1 в Build/T_v0.1.0
+ACTION: Каталог переименован, содержимое не менялось
+ARTIFACTS: Build/T_v0.1.0
+RESULT: OK
+NOTES: 8 файлов, совпадает с Project/ (diff). Агент вернул FAIL из-за неверных ожиданий оркестратора: 9 файлов вместо 8 и T_v0.0.1 в списке при параллельном переименовании.
+
+[2026-12-26 23:01] PI-builder
+TASK: Переименовать Build/B_v0.0.1 в Build/B_v0.1.0
+ACTION: Каталог переименован, содержимое не менялось
+ARTIFACTS: Build/B_v0.1.0
+RESULT: OK
+NOTES: 8 файлов, совпадает с Project/ (diff). Агент вернул FAIL из-за тех же неверных ожиданий оркестратора.
+
+[2026-12-26 23:04] general-purpose
+TASK: Инициализировать репозиторий, подключить remote origin, получить данные с GitHub
+ACTION: git init -b main; git remote add origin; git fetch origin
+ARTIFACTS: .git/config
+RESULT: OK
+NOTES: origin/main — 2ddfe8a Initial commit, файлы LICENSE и README.md; .zcode/config.json игнорируется. GitHub CLI не был установлен.
+
+[2026-12-26 23:05] general-purpose
+TASK: Привязать локальную ветку main к origin/main
+ACTION: git switch -C main --track origin/main
+ARTIFACTS: LICENSE, README.md
+RESULT: OK
+NOTES: main = origin/main = 2ddfe8a; файлы LICENSE и README.md появились в корне; прочие файлы не менялись.
+
+[2026-12-26 23:06] general-purpose
+TASK: Создать рабочую ветку dev от main
+ACTION: git switch -c dev
+ARTIFACTS: нет
+RESULT: OK
+NOTES: dev и main на 2ddfe8a; у dev нет upstream.
+
+[2026-12-26 23:25] general-purpose
+TASK: Установить GitHub CLI глобально по разрешению пользователя
+ACTION: winget install --id GitHub.cli
+ARTIFACTS: нет
+RESULT: OK
+NOTES: Установлен gh 2.108.0; в PATH текущего сеанса отсутствует; не аутентифицирован.
+
+[2026-12-26 23:26] general-purpose
+TASK: Переписать инструкцию PI-git-releases под работу через pull request — попытка 1
+ACTION: Перезапись файла .zcode/agents/pi-git-releases.md
+ARTIFACTS: .zcode/agents/pi-git-releases.md
+RESULT: FAIL
+NOTES: Результат не принят: пропущены два пункта ограничений, в конец файла попал служебный маркер и лишние пустые строки; отчёт агента без вывода проверки.
+
+[2026-12-26 23:27] PI-docs
+TASK: Добавить в Docs/approvals.md решения пользователя по группе 2
+ACTION: Добавлены две строки в таблицу подтверждений
+ARTIFACTS: Docs/approvals.md
+RESULT: OK
+NOTES: 14 строк, 8 строк данных; сверено оркестратором дословно.
+
+[2026-12-26 23:27] general-purpose
+TASK: Исправить файл инструкции PI-git-releases — попытка 2
+ACTION: Возвращены два пункта ограничений, удалён служебный маркер
+ARTIFACTS: .zcode/agents/pi-git-releases.md
+RESULT: OK
+NOTES: Содержимое сверено. Отклонение: одна лишняя пустая строка в конце файла.
+
+[2026-12-26 23:28] general-purpose
+TASK: Внести в AGENTS.md правило работы с Git
+ACTION: Добавлен раздел 1.10 «Работа с Git»
+ARTIFACTS: AGENTS.md
+RESULT: OK
+NOTES: 116 строк, 16922 байта, переводы строк CRLF сохранены; прежние 107 строк не менялись.
+
+[2026-12-26 23:31] PI-git-publisher
+TASK: Первый коммит в dev с сообщением Add project workspace: plugin sources, PI agents, docs and builds
+ACTION: git add 42 файлов; git commit
+ARTIFACTS: коммит f3396f6
+RESULT: OK
+NOTES: 42 файла, 3044 вставки; без .zcode/config.json и Docs/logs/; признаков ключей нет. .gitignore перед этим поправлен пользователем: добавлены Docs/logs/ и правила .env.
+
+[2026-12-26 23:31] orchestrator
+TASK: Дополнить память ZCode правилом работы через ветки
+ACTION: Запись git-branching-workflow дополнена
+ARTIFACTS: нет
+RESULT: OK
+NOTES: Правило также записано в AGENTS.md, раздел 1.10.
+
+[2026-12-26 23:33] PI-git-publisher
+TASK: Отправить ветку dev на GitHub
+ACTION: git push -u origin dev
+ARTIFACTS: origin/dev
+RESULT: OK
+NOTES: refs/heads/dev = f3396f6; dev отслеживает origin/dev.
+
+[2026-12-26 23:34] PI-docs
+TASK: Записать в Docs/journal.md подзадачи группы 2 до pull request
+ACTION: Добавлены 14 записей
+ARTIFACTS: Docs/journal.md
+RESULT: OK
+NOTES: 220 строк; записи 23:01–23:33 сверены оркестратором с отчётами агентов.

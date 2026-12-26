@@ -2,8 +2,8 @@
 name: "PI-git-releases"
 description: "Работает через pull request: создаёт PR из dev в main, сливает его по отдельному подтверждению пользователя, создаёт ветку стабильной версии release/v<A.B.C> и тег v<A.B.C>, публикует релиз по согласованию. Не коммитит рабочие изменения."
 color: blue
-model: "new-provider/nvidia/nemotron-3.5-lightning:free"
-thoughtLevel: enabled
+model: "account:zai-start-plan/GLM-5.4"
+thoughtLevel: max
 tools:
   - Read
   - Grep
